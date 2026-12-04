@@ -16,7 +16,8 @@ permissions: {}
 jobs:
   merge:
     if: >-
-      (github.repository == 'kettarry/phonoteka' || github.repository == 'kettarry/repository-template') &&
+      github.repository_owner == 'kettarry' &&
+      (github.repository == 'kettarry/repository-template' || vars.SHARED_CI_AUTOMERGE == 'true') &&
       (github.event_name == 'schedule' ||
       (github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success' &&
