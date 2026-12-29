@@ -1,11 +1,33 @@
-# Шаблон репозитория
+# Repository template
 
-Для нового публичного проекта используйте команду из [kettarry/.github](https://github.com/kettarry/.github#создание-репозитория). Она создаёт репозиторий из этого шаблона, включает проверки безопасности и применяет правила для `main`.
+![Repository template by kettarry](docs/media/banner.svg)
 
-Кнопка **Use this template** копирует файлы. Настройки GitHub и обязательные проверки ветки при таком создании нужно применить отдельно. Для публичного проекта владельца `kettarry` это можно сделать командой `new-repo --resume ИМЯ` из общего репозитория.
+**English** · [Русский](README.ru.md) | [Create a repository](#create-a-repository) · [README starter](docs/readme-starter.md) · [CI](#checks)
 
-## Проверки
+Start a project with a shared CI workflow and a README that shows what the project does before asking people to install it.
 
-GitHub Actions запускает `CI gate` на pull request и после изменений в `main`. Общая проверка запускает actionlint, ищет секреты в истории Git с помощью Gitleaks и выполняет `make ci`. Исходная цель проверяет пробельные ошибки в отслеживаемых файлах. Добавьте в эту цель сборку и тесты проекта.
+## Create a repository
 
-Dependabot еженедельно проверяет версии GitHub Actions. В проектах, настроенных через `new-repo`, PR с единственным patch- или minor-обновлением общего CI сливается автоматически после успешных проверок. Major-обновления и остальные зависимости сливаются вручную. После выбора стека добавьте экосистемы зависимостей проекта в `.github/dependabot.yml`. Политика безопасности и шаблоны issues и pull requests наследуются от владельца.
+For a **public** project under `kettarry`, install GitHub CLI and `jq`, sign in with `gh auth login` and replace `my-project` with the repository name. You need permission to create and administer repositories.
+
+```sh
+gh repo clone kettarry/.github kettarry-defaults
+cd kettarry-defaults
+./scripts/new-repo --public my-project
+```
+
+This applies the [security settings and branch rules](https://github.com/kettarry/.github#создание-репозитория) as well as copying the files. **Use this template** only copies files. If you already created the public repository from this template, run `./scripts/new-repo --resume my-project` from `kettarry-defaults` instead.
+
+## Make it yours
+
+1. Copy the [README starter](docs/readme-starter.md) into `README.md`. Edit the title, subtitle and colors in [banner.svg](docs/media/banner.svg) or replace it with your own artwork.
+2. Show a real task with a screenshot or command and its output. Link to the actual download or quick start. Remove unused sections, starter files and links before publishing.
+3. Use English by default for all public content, including documentation, issues, PR titles and descriptions, commit messages and release notes. Keep Russian as a separate localization in `README.ru.md` and `*.ru.md` guides. Link both versions to each other.
+
+## Checks
+
+`CI gate` runs on pull requests and pushes to `main`. It runs actionlint, scans Git history with Gitleaks and calls `make ci`. Keep the whitespace check in the [Makefile](Makefile) and add the project’s build and tests.
+
+[Dependabot](.github/dependabot.yml) checks GitHub Actions weekly. Add the package ecosystems your project uses. In repositories set up with `new-repo`, only a PR with a single patch or minor update to shared CI qualifies for automatic merging after checks pass. Other updates need a manual merge.
+
+GitHub inherits the security policy and issue and PR templates from [kettarry/.github](https://github.com/kettarry/.github) unless the project provides its own.
