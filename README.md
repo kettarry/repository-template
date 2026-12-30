@@ -12,6 +12,8 @@ Start a project with a shared CI workflow and a README that shows what the proje
 
 For a **public** project under `kettarry`, install GitHub CLI and `jq`, sign in with `gh auth login` and replace `my-project` with the repository name. You need permission to create and administer repositories.
 
+**Before running `--public` or `--resume`:** check `scripts/new-repo`. If it enables `allow_auto_merge` or `SHARED_CI_AUTOMERGE`, stop. Both conflict with the owner-only merge policy.
+
 ```sh
 gh repo clone kettarry/.github kettarry-defaults
 cd kettarry-defaults
@@ -30,6 +32,6 @@ This applies the [security settings and branch rules](https://github.com/kettarr
 
 `CI gate` runs on pull requests and pushes to `main`. It runs actionlint, scans Git history with Gitleaks and calls `make ci`. Keep the whitespace check in the [Makefile](Makefile) and add the project’s build and tests.
 
-[Dependabot](.github/dependabot.yml) checks GitHub Actions weekly. Add the package ecosystems your project uses. In repositories set up with `new-repo`, only a PR with a single patch or minor update to shared CI qualifies for automatic merging after checks pass. Other updates need a manual merge.
+[Dependabot](.github/dependabot.yml) checks GitHub Actions weekly. Add the package ecosystems your project uses. Only `@kettarry` authorizes merges in public repositories, including shared CI updates. Squash each PR and delete its source branch after merging.
 
 GitHub inherits the security policy and issue and PR templates from [kettarry/.github](https://github.com/kettarry/.github) unless the project provides its own.

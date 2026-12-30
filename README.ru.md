@@ -12,6 +12,8 @@
 
 Для **публичного** проекта `kettarry` установите GitHub CLI и `jq`, войдите через `gh auth login` и замените `my-project` на имя репозитория. Нужны права на создание репозиториев и управление ими.
 
+**До запуска `--public` или `--resume`** проверьте `scripts/new-repo`. Если он включает `allow_auto_merge` или `SHARED_CI_AUTOMERGE`, не запускайте его. Решение о слиянии принимает только владелец.
+
 ```sh
 gh repo clone kettarry/.github kettarry-defaults
 cd kettarry-defaults
@@ -30,6 +32,6 @@ cd kettarry-defaults
 
 `CI gate` запускается для pull request и после изменений в `main`. Он запускает actionlint, ищет секреты в истории Git с помощью Gitleaks и выполняет `make ci`. Сохраните проверку пробелов в [Makefile](Makefile) и добавьте сборку и тесты проекта.
 
-[Dependabot](.github/dependabot.yml) еженедельно проверяет версии GitHub Actions. Добавьте экосистемы зависимостей проекта. В проектах, настроенных через `new-repo`, автоматически после успешных проверок сливается только PR с единственным patch- или minor-обновлением общего CI. Остальные обновления требуют ручного слияния.
+[Dependabot](.github/dependabot.yml) еженедельно проверяет версии GitHub Actions. Добавьте экосистемы зависимостей проекта. В публичных репозиториях только `@kettarry` разрешает слияние PR, включая обновления общего CI. Используйте **Squash and merge** и удаляйте исходную ветку после слияния.
 
 GitHub наследует политику безопасности и шаблоны Issues и PR из [kettarry/.github](https://github.com/kettarry/.github), если в проекте нет своих.
