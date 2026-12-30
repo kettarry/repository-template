@@ -2,6 +2,8 @@
 
 ![Repository template by kettarry](docs/media/banner.svg)
 
+[![CI: GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-0969da?style=flat)](.github/workflows/ci.yml)
+
 **English** · [Русский](README.ru.md) | [Create a repository](#create-a-repository) · [README starter](docs/readme-starter.md) · [CI](#checks)
 
 Start a project with a shared CI workflow and a README that shows what the project does before asking people to install it.
@@ -16,11 +18,11 @@ cd kettarry-defaults
 ./scripts/new-repo --public my-project
 ```
 
-This applies the [security settings and branch rules](https://github.com/kettarry/.github#создание-репозитория) as well as copying the files. **Use this template** only copies files. If you already created the public repository from this template, run `./scripts/new-repo --resume my-project` from `kettarry-defaults` instead.
+This applies the [security settings and branch rules](https://github.com/kettarry/.github#create-a-repository) as well as copying the files. **Use this template** only copies files. If you already created the public repository from this template, run `./scripts/new-repo --resume my-project` from `kettarry-defaults` instead.
 
 ## Make it yours
 
-1. Copy the [README starter](docs/readme-starter.md) into `README.md`. Edit the title, subtitle and colors in [banner.svg](docs/media/banner.svg) or replace it with your own artwork.
+1. Copy the [README starter](docs/readme-starter.md) into `README.md`. Edit the title, subtitle and colors in [banner.svg](docs/media/banner.svg) or replace it with your own artwork. Use the [badge block](docs/readme-starter.md#badges) under the banner in both languages. This template links to the workflow file so copied READMEs never show another project’s build status.
 2. Show a real task with a screenshot or command and its output. Link to the actual download or quick start. Remove unused sections, starter files and links before publishing.
 3. Use English by default for all public content, including documentation, issues, PR titles and descriptions, commit messages and release notes. Keep Russian as a separate localization in `README.ru.md` and `*.ru.md` guides. Link both versions to each other.
 
