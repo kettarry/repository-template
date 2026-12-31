@@ -13,9 +13,12 @@ jobs:
     name: CI gate
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      docs_only: ${{ steps.scope.outputs.docs_only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/shared-ci
+      - id: scope
+        uses: ./.github/actions/shared-ci
