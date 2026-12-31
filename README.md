@@ -10,17 +10,17 @@ Start a project with a shared CI workflow and a README that shows what the proje
 
 ## Create a repository
 
-For a **public** project under `kettarry`, install GitHub CLI and `jq`, sign in with `gh auth login` and replace `my-project` with the repository name. You need permission to create and administer repositories.
-
-**Before running `--public` or `--resume`:** check `scripts/new-repo`. If it enables `allow_auto_merge` or `SHARED_CI_AUTOMERGE`, stop. Both conflict with the owner-only merge policy.
+Sign in with `gh auth login` as `kettarry` and install `jq`. Choose **one** command in the [defaults checkout](https://github.com/kettarry/.github#create-a-repository):
 
 ```sh
 gh repo clone kettarry/.github kettarry-defaults
 cd kettarry-defaults
 ./scripts/new-repo --public my-project
+# Or, for a private project on GitHub Pro:
+# ./scripts/new-repo --private my-project
 ```
 
-This applies the [security settings and branch rules](https://github.com/kettarry/.github#create-a-repository) as well as copying the files. **Use this template** only copies files. If you already created the public repository from this template, run `./scripts/new-repo --resume my-project` from `kettarry-defaults` instead.
+**Use this template** only copies files. For an untouched template commit, use `--resume` (public) or `--resume-private` (private) to finish setup. Do not use these modes to migrate an existing project.
 
 ## Make it yours
 
@@ -30,7 +30,11 @@ This applies the [security settings and branch rules](https://github.com/kettarr
 
 ## Checks
 
-`CI gate` runs on pull requests and pushes to `main`. It runs actionlint, scans Git history with Gitleaks and calls `make ci`. Keep the whitespace check in the [Makefile](Makefile) and add the project’s build and tests.
+The [shared action](https://github.com/kettarry/.github/tree/main/actions/ci) checks workflows and scans Git history on every PR and push to `main`. For a [known lightweight diff](https://github.com/kettarry/.github/blob/main/actions/ci/scope.py) (READMEs, documentation, images or repository metadata), it checks whitespace without running `make ci`. Code, mixed changes, unknown paths, missing history and manual runs get full checks. The template does not subscribe to tag pushes. If a release workflow calls this action on a tag, it runs full checks. Local `make ci` still runs everything.
+
+Keep `fetch-depth: 0`. For extra builds, expose the action’s `docs_only` output on the CI job and use `needs: ci` with `if: needs.ci.outputs.docs_only != 'true'` on the build job. Never filter the required workflow itself. A documentation edit needs no version bump or release.
+
+Keep the required `CI gate` and put project checks in `make ci`. If a document is a build input, exclude it from the fast path in the project wrapper before using this template.
 
 [Dependabot](.github/dependabot.yml) checks GitHub Actions weekly. Add the package ecosystems your project uses. Only `@kettarry` authorizes merges in public repositories, including shared CI updates. Squash each PR and delete its source branch after merging.
 
