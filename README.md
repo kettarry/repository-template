@@ -10,17 +10,25 @@ Start a project with a shared CI workflow and a README that shows what the proje
 
 ## Create a repository
 
-Sign in with `gh auth login` as `kettarry` and install `jq`. Choose **one** command in the [defaults checkout](https://github.com/kettarry/.github#create-a-repository):
+Choose one [category](https://github.com/kettarry/kettarry/blob/main/categories.json) by purpose. For a game overlay on Windows, `gaming` groups the project in the profile and your saved view. `windows` is a search topic, not a category. Write a short English description of what the project does and who it helps.
+
+Check similar projects for search terms. Keep only topics that fit your task, audience, ecosystem, platform or technologies. Never put sensitive names in Topics, even for private repositories.
+
+Sign in with `gh auth login` as `kettarry` and install `jq`. Adapt the [setup command](https://github.com/kettarry/.github#create-a-repository) below. For a private project on GitHub Pro, replace `--public` with `--private` before running it.
 
 ```sh
 gh repo clone kettarry/.github kettarry-defaults
 cd kettarry-defaults
-./scripts/new-repo --public my-project
-# Or, for a private project on GitHub Pro:
-# ./scripts/new-repo --private my-project
+./scripts/new-repo --public my-project --category gaming \
+  --description 'Track campaign progress in a game overlay.' \
+  --topic overlay --topic windows
 ```
 
-**Use this template** only copies files. For an untouched template commit, use `--resume` (public) or `--resume-private` (private) to finish setup. Do not use these modes to migrate an existing project.
+The script adds the category key to Topics automatically. Supply at least one `--topic` and repeat it for each additional term. The shorter `./scripts/new-repo --public my-project` still works if you set the description and Topics separately.
+
+**Use this template** only copies files. While the initial template commit is untouched, finish setup with `--resume` (public) or `--resume-private` (private). Do not use these modes to migrate an existing project. On retry, repeat `--category`, `--description` and every `--topic`. The script preserves existing topics and stops if the category or a nonempty description conflicts with your input.
+
+Verify the description and Topics on GitHub. After indexing, check your [saved view](https://github.com/repos) for the category (here, `owner:kettarry topic:gaming`). New public projects appear in the profile README after the [profile refresh PR](https://github.com/kettarry/kettarry/blob/main/CONTRIBUTING.md#updating-the-english-profile) merges. Private projects stay out of it.
 
 ## Make it yours
 

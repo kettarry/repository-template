@@ -14,7 +14,7 @@ Copy the block below into the root `README.md`. Replace the text and `OWNER/REPO
 
 **English** · [Русский](README.ru.md) | [Download](https://github.com/OWNER/REPO/releases/latest) · [Quick start](#quick-start) · [Guide](docs/guide.md) · [Report an issue](https://github.com/OWNER/REPO/issues/new/choose)
 
-Describe a task the reader can finish and what they will see when it works.
+Say who the project helps, what they can do with it and what they will see when it works.
 
 **Supported platforms · Requirements**
 
@@ -31,6 +31,14 @@ Describe a task the reader can finish and what they will see when it works.
 [Settings](docs/guide.md) · [Build from source](BUILDING.md) · [License](LICENSE)
 ```
 
+## Repository description and Topics
+
+GitHub does not copy metadata from the README. Write a short English description that names the task and audience in terms people search for. For example: “A Windows overlay that helps players follow the campaign without leaving the game.” Adapt the wording to what your project actually does.
+
+For every new repository, choose a [category key](https://github.com/kettarry/kettarry/blob/main/CONTRIBUTING.md#adding-a-project) by purpose. In this example, `gaming` is the category, `overlay` describes the tool and `windows` names the platform. Check similar projects for other relevant terms. Include only topics that match the task, audience, ecosystem, platform or technologies. Keep sensitive names out of Topics even for private projects.
+
+After setup, check the description and Topics on GitHub, including the category key. Confirm the repository matches your personal Saved View for that category. Public projects appear in the profile README only after the profile refresh PR merges. Private projects never appear there.
+
 ## Badges
 
 Keep one compact row of linked badges directly below the banner, before navigation. Use the same images, order and destinations in both languages. Replace `OWNER/REPO` in the images **and** links. Keep only the badges that apply:
@@ -46,4 +54,4 @@ If none apply, put navigation directly below the banner. Recheck the row at the 
 
 For a CLI, replace the screenshot with a short command and verified output. If a binary is available, link directly to the installer rather than a source archive. For a second example, use a small side-by-side comparison or link to a full-size view. Keep the primary action and requirements in text so they work without images.
 
-Before publishing, open the rendered README in both languages. Follow each link, check the banner at phone width and remove personal data from screenshots. Review the repository description, topics and website link separately: GitHub does not copy them from this file.
+Before publishing, open the rendered README in both languages. Follow each link, including the website link in the repository’s About section. Check the banner at phone width and remove personal data from screenshots.
